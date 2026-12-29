@@ -126,12 +126,12 @@ ord_3(2) = 2 ∣ ord_5(2) = 4), так что понадобится друго�
 | `Mihailescu.add_dvd_pow_add_pow_of_odd` | x+y ∣ x^n+y^n для нечётного n | `MihailescuLean/Basic.lean` |
 | `Mihailescu.euler_gcd` | Лемма Эйлера (Fact `euler`) в целочисленной форме | `MihailescuLean/Basic.lean` |
 | `Mihailescu.two_dvd_div_prime_pow` | v чётно, q нечётно ⇒ q-свободная часть v чётна | `MihailescuLean/Basic.lean` |
-| `Mihailescu.final_contradiction` | 2 ∣ K' и все r ∣ K' равны 1 mod q ⇒ False | `MihailescuLean/FinalStep.lean` |
-| `Mihailescu.first_order_expansion` | (1−L)^n(A−xL) = A − (nA+x)L + L²Q | `MihailescuLean/FinalStep.lean` |
-| `Mihailescu.twist_sign_error` | Контрпример p = 5, x = y = 1 к (twist) | `MihailescuLean/FinalStep.lean` |
-| `Mihailescu.twist_corrected` | Исправленный знак: линейный коэффициент −5 ≡ 0 mod 5 | `MihailescuLean/FinalStep.lean` |
-| `Mihailescu.split_inference_counterexample` | Групповой контрпример к выводу из `gcd1` | `MihailescuLean/FinalStep.lean` |
-| `Mihailescu.two_dvd_K'` | Чётность K' как в Corollary `thm` | `MihailescuLean/FinalStep.lean` |
+| `Mihailescu.final_contradiction` | 2 ∣ K' и все r ∣ K' равны 1 mod q ⇒ False | `MihailescuLean/Remarks.lean` |
+| `Mihailescu.first_order_expansion` | (1−L)^n(A−xL) = A − (nA+x)L + L²Q | `MihailescuLean/Remarks.lean` |
+| `Mihailescu.twist_sign_error` | Контрпример p = 5, x = y = 1 к (twist) | `MihailescuLean/Remarks.lean` |
+| `Mihailescu.twist_corrected` | Исправленный знак: линейный коэффициент −5 ≡ 0 mod 5 | `MihailescuLean/Remarks.lean` |
+| `Mihailescu.split_inference_counterexample` | Групповой контрпример к выводу из `gcd1` | `MihailescuLean/Remarks.lean` |
+| `Mihailescu.two_dvd_K'` | Чётность K' как в Corollary `thm` | `MihailescuLean/Remarks.lean` |
 
 Проверка: `lake build` успешен; `#print axioms` для всех теорем — только
 propext, Classical.choice, Quot.sound; `sorry`/`admit` отсутствуют.

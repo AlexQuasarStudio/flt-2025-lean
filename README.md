@@ -1,4 +1,4 @@
-# mihailescu-2025-lean
+# flt-2025-lean
 
 Разбор препринта П. Михайлеску «The strong Fermat–Catalan Equation»
 (arXiv:2509.18275v1, 22.09.2025) и частичная формализация в Lean 4.
@@ -11,7 +11,7 @@
 - `MihailescuLean/Basic.lean` — определения (fct) и (sfct), лемма
   `add_dvd_pow_add_pow_of_odd`, лемма Эйлера `euler_gcd`,
   `two_dvd_div_prime_pow`.
-- `MihailescuLean/FinalStep.lean` — `final_contradiction` (арифметический
+- `MihailescuLean/Remarks.lean` — `final_contradiction` (арифметический
   финал статьи), `first_order_expansion`, `twist_sign_error` и
   `twist_corrected` (ошибка знака в (twist)), `split_inference_counterexample`
   (групповой контрпример к выводу из Lemma `gcd1`), `two_dvd_K'`.
