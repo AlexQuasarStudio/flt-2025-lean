@@ -1,0 +1,55 @@
+# mihailescu-2025-lean
+
+Разбор препринта П. Михайлеску «The strong Fermat–Catalan Equation»
+(arXiv:2509.18275v1, 22.09.2025) и частичная формализация в Lean 4.
+
+- Препринт: https://arxiv.org/abs/2509.18275
+- Отчёт о разборе: [REVIEW.md](REVIEW.md)
+
+## Что в репозитории
+
+- `MihailescuLean/Basic.lean` — определения (fct) и (sfct), лемма
+  `add_dvd_pow_add_pow_of_odd`, лемма Эйлера `euler_gcd`,
+  `two_dvd_div_prime_pow`.
+- `MihailescuLean/FinalStep.lean` — `final_contradiction` (арифметический
+  финал статьи), `first_order_expansion`, `twist_sign_error` и
+  `twist_corrected` (ошибка знака в (twist)), `split_inference_counterexample`
+  (групповой контрпример к выводу из Lemma `gcd1`), `two_dvd_K'`.
+- `CheckAxioms.lean` — печать аксиом для всех теорем.
+- `REVIEW.md` — разбор: что доказано, найденные ошибки и идеи исправления.
+
+## Сборка
+
+Нужны Lean 4 v4.37.1 (через elan) и Mathlib rev v4.37.1
+(см. `lean-toolchain`, `lake-manifest.json`).
+
+```
+export PATH="$HOME/.elan/bin:$PATH"
+lake build
+lake env lean CheckAxioms.lean
+```
+
+`lake build` проходит без `sorry`; `CheckAxioms.lean` показывает только
+стандартные аксиомы (`propext`, `Classical.choice`, `Quot.sound`).
+
+## Кратко о результатах
+
+1. **Лемма Эйлера** (Fact `euler`): для нечётного простого p и взаимно
+   простых x, y общий делитель (x^p + y^p)/(x + y) и x + y делит p —
+   доказана в Lean (`Mihailescu.euler_gcd`).
+2. **Финальный арифметический шаг** Corollary `thm`: если 2 ∣ K′ и все
+   простые r ∣ K′ равны 1 mod q, то противоречие, — доказан
+   (`Mihailescu.final_contradiction`).
+3. **Ошибка знака в (twist)**: утверждение
+   `ζ^{x/(x+y)} α = (x + y)(1 + O(λ²))` неверно; линейный коэффициент
+   равен `−2x (mod p)`. Контрпример: p = 5, x = y = 1 (коэффициент −7).
+   Исправление — противоположный знак `ζ^{−x/(x+y)}`.
+   Формализовано: `twist_sign_error`, `twist_corrected`.
+4. **Критический пробел в Lemma `gcd1`**: из `D_℘ ∩ H′ = {1}` не следует
+   полная разложимость r в K′ (это даёт лишь `ord_q(r) ∣ ord_p(r)`).
+   Контрпример к групповому шагу: G′ = ℤ/4, H′ = ℤ/6, D = ⟨(1,3)⟩.
+   Формализовано: `split_inference_counterexample`.
+   Требуется новый математический аргумент; в v1 теорема 1 не доказана.
+
+Глубокая часть статьи (идеал Штикельбергера, якобиевы суммы, поля классов)
+не формализована.

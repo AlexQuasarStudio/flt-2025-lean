@@ -1,0 +1,128 @@
+import Mathlib
+import MihailescuLean.Basic
+
+/-!
+# Final step, sign error in (twist), and the gap in Lemma `gcd1`
+
+This file collects formal statements about the preprint arXiv:2509.18275v1:
+
+* `final_contradiction`: the arithmetic end (Corollary `thm`) — if `q` is an
+  odd prime, `K'` is even, and every prime divisor of `K'` is `1 mod q`
+  (the asserted conclusion of Lemma `gcd1`), then a contradiction follows
+  by applying the latter to the prime `r = 2`;
+* `first_order_expansion`: the general first-order expansion in `λ = 1 - ζ`,
+  showing that with the exponent `x/(x+y)` from (twist) the linear coefficient
+  is `-2x (mod p)`, and not `0 (mod p)` in general;
+* `twist_sign_error`: an explicit counterexample (`p = 5`, `x = y = 1`) to the
+  claim `ζ^{x/(x+y)} α = (x + y)(1 + O(λ²))` of (twist) of the preprint;
+* `twist_corrected`: with the opposite exponent `-x/(x+y)` the linear
+  coefficient vanishes in the same example (the sign typo fix);
+* `split_inference_counterexample`: a toy counterexample showing that the
+  group-theoretic step of Lemma `gcd1` (`D_r ∩ H' = {1}` ⇒ `r` splits
+  completely in `K'`) is invalid.
+-/
+
+namespace Mihailescu
+
+open Polynomial
+
+/-- Corollary `thm` of the preprint, reduced to its arithmetic core:
+if `q` is an odd prime, `K'` is even, and every prime divisor of `K'`
+satisfies `r ≡ 1 (mod q)` (the conclusion claimed in Lemma `gcd1`), then
+testing `r = 2` gives a contradiction. -/
+theorem final_contradiction (q K' : ℕ) (hq : q.Prime) (hq2 : q ≠ 2)
+    (heven : 2 ∣ K') (hsplit : ∀ r : ℕ, r.Prime → r ∣ K' → r % q = 1) : False := by
+  have h2 : 2 % q = 1 := hsplit 2 Nat.prime_two heven
+  have hq3 : 3 ≤ q := by
+    have := hq.two_le
+    omega
+  rw [Nat.mod_eq_of_lt (by omega : 2 < q)] at h2
+  omega
+
+/-- General first-order expansion in `λ` modulo `λ²`:
+
+`(1 - L)^n * (A - x L) = A - (n A + x) L + L² Q`.
+
+In the preprint `L = λ = 1 - ζ`, `A = x + y`, `α = y + ζ x = A - x λ`, and
+`n` is a lift of the residue `x/(x+y) (mod p)`.  Thus the linear coefficient
+is `-(n A + x) ≡ -(x + x) = -2x (mod p)`. -/
+lemma first_order_expansion (R : Type*) [CommRing R] (L A x : R) (n : ℕ) :
+    ∃ Q : R, (1 - L) ^ n * (A - x * L) = A - ((n : R) * A + x) * L + L ^ 2 * Q := by
+  induction n with
+  | zero => exact ⟨0, by ring⟩
+  | succ n ih =>
+    obtain ⟨Q, hQ⟩ := ih
+    refine ⟨Q + (n : R) * A + x - L * Q, ?_⟩
+    calc (1 - L) ^ (n + 1) * (A - x * L)
+        = (1 - L) * ((1 - L) ^ n * (A - x * L)) := by rw [pow_succ']; ring
+      _ = (1 - L) * (A - ((n : R) * A + x) * L + L ^ 2 * Q) := by rw [hQ]
+      _ = A - (((n + 1 : ℕ) : R) * A + x) * L
+            + L ^ 2 * (Q + (n : R) * A + x - L * Q) := by
+          push_cast; ring
+
+/-- Explicit counterexample to the claim (twist) of the preprint:
+for `p = 5`, `x = y = 1`, `λ = 1 - ζ`, `α = y + ζ x = 2 - λ`, and
+`x/(x + y) ≡ 3 (mod 5)`, so
+`ζ^3 α = (1 - λ)^3 (2 - λ) = 2 - 7 λ + 9 λ² - 5 λ³ + λ⁴`,
+whose linear coefficient `-7` is not `0 (mod 5)`; therefore
+`ζ^3 α ≠ 2 (mod λ²)`, contradicting `ζ^{x/(x+y)} α = (x+y)(1 + O(λ²))`. -/
+theorem twist_sign_error :
+    let f : Polynomial ℤ := (1 - X) ^ 3 * (2 - X)
+    f.coeff 1 = -7 ∧ ((-7 : ℤ) % 5) ≠ 0 := by
+  have hf : (1 - X : Polynomial ℤ) ^ 3 * (2 - X) =
+      2 - 7 * X + 9 * X ^ 2 - 5 * X ^ 3 + X ^ 4 := by ring
+  constructor
+  · rw [hf]
+    simp
+  · decide
+
+/-- With the opposite sign — exponent `-x/(x+y) ≡ 2 (mod 5)` for `p = 5`,
+`x = y = 1` — the linear coefficient is `-5`, which is `0 (mod 5)`:
+`(1 - λ)^2 (2 - λ) = 2 - 5 λ + 4 λ² - λ³`.  This is the sign typo fix for
+(twist): the correct identity is `ζ^{-x/(x+y)} α = (x+y)(1 + O(λ²))`. -/
+theorem twist_corrected :
+    let f : Polynomial ℤ := (1 - X) ^ 2 * (2 - X)
+    f.coeff 1 = -5 ∧ (5 : ℤ) ∣ f.coeff 1 := by
+  have hf : (1 - X : Polynomial ℤ) ^ 2 * (2 - X) = 2 - 5 * X + 4 * X ^ 2 - X ^ 3 := by
+    ring
+  constructor
+  · rw [hf]
+    simp
+  · refine ⟨-1, ?_⟩
+    rw [hf]
+    simp
+
+/-- Toy counterexample to the group-theoretic inference in the proof of Lemma
+`gcd1` of the preprint.
+
+There `D_P ≤ G' × H'` is the decomposition group of a prime `P` above
+`R | w'`, and the congruence `β ≡ ξ^a σ(β) (mod P)` (`a ≠ 0`) gives
+`D_P ∩ H' = {1}`.  The preprint concludes from this that `P`'s prime `r`
+splits completely in `K'`, i.e. that the `H'`-component `h` of a generator
+`(g,h)` of `D_P` is trivial.  This does not follow: `D_P ∩ H' = {1}` only
+says that the order of `h` divides the order of `g`.
+
+Counterexample: `G' = ZMod 4`, `H' = ZMod 6`, `D = ⟨(1,3)⟩`:
+`D ∩ ({0} × H') = {0}`, while the projection of `D` onto `H'` is
+`⟨3⟩ = {0,3} ≠ 0` (order of `h = 3` is `2`, order of `g = 1` is `4`). -/
+theorem split_inference_counterexample :
+    (∀ k : Fin 4, ((k : ℕ) : ZMod 4) = 0 → (3 * (k : ℕ) : ZMod 6) = 0) ∧
+      (∃ k : Fin 4, (3 * (k : ℕ) : ZMod 6) ≠ 0) := by
+  decide
+
+/-- The parity input of Corollary `thm`: for coprime non-zero natural `x, y`
+and an odd `q`, the `q`-free part
+`K' = x' * y' * (x+y)'` (with `v' = v / q^(v_q(v))`) is even. -/
+lemma two_dvd_K' (q x y : ℕ) (hq : Odd q) (hx : x ≠ 0) (hy : y ≠ 0) :
+    2 ∣ (x / q ^ x.factorization q) * (y / q ^ y.factorization q) *
+        ((x + y) / q ^ (x + y).factorization q) := by
+  by_cases hx2 : 2 ∣ x
+  · exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (two_dvd_div_prime_pow hq hx2) _) _
+  · by_cases hy2 : 2 ∣ y
+    · exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (two_dvd_div_prime_pow hq hy2) _) _
+    · have hxmod : x % 2 ≠ 0 := fun h => hx2 (Nat.dvd_of_mod_eq_zero h)
+      have hymod : y % 2 ≠ 0 := fun h => hy2 (Nat.dvd_of_mod_eq_zero h)
+      have hxy2 : 2 ∣ x + y := Nat.dvd_of_mod_eq_zero (by omega)
+      exact dvd_mul_of_dvd_right (two_dvd_div_prime_pow hq hxy2) _
+
+end Mihailescu
