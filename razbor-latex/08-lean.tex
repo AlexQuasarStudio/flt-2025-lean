@@ -1,0 +1,44 @@
+\section{Корректно ли утверждение ВТФ сформулировано в Lean?}
+\label{sec:lean}
+
+Да --- в библиотеке Mathlib Великая теорема Ферма сформулирована корректно. Вот её определение (файл \texttt{Mathlib/NumberTheory/FLT/Basic.lean}):
+
+\begin{quote}
+\small
+\begin{verbatim}
+def FermatLastTheoremWith (R : Type*) [Semiring R] (n : Nat) : Prop :=
+  forall a b c : R, a != 0 -> b != 0 -> c != 0 -> a ^ n + b ^ n != c ^ n
+
+def FermatLastTheoremFor (n : Nat) : Prop := FermatLastTheoremWith Nat n
+
+def FermatLastTheorem : Prop := forall n, n >= 3 -> FermatLastTheoremFor n
+\end{verbatim}
+\end{quote}
+
+Это и есть классическая формулировка: для всех $n\ge3$ нет ненулевых натуральных $a,b,c$ с $a^n+b^n=c^n$. В Mathlib доказаны эквивалентности с формулировками над $\Z$ и $\Q$ (\texttt{fermatLastTheoremFor\_iff\_int}, \texttt{fermatLastTheoremFor\_iff\_rat}), так что выбор \texttt{Nat} не сужает теорему. Более того, в Mathlib есть редукция \texttt{FermatLastTheorem.of\_odd\_primes}: достаточно доказать утверждение для всех нечётных простых $p$. Показатели, кратные $4$, она закрывает теоремой \texttt{fermatLastTheoremFour} внутри себя; случай $p=3$ в нашем применении закрыт \texttt{fermatLastTheoremThree} (ветка $p=3$ в \texttt{flt\_of\_strongFermat}). Никаких скрытых аксиом в определении нет: это обычное свойство, и в нашей условной теореме \texttt{flt\_of\_strongFermatStatement} оно получается как следствие гипотезы \texttt{StrongFermatStatement}.
+
+Теперь о наших собственных определениях сильных уравнений (файл \texttt{MihailescuLean/FLT/Definitions.lean}):
+\begin{quote}
+\small
+\begin{verbatim}
+def SFT (p : Nat) : Prop :=
+  forall x y z e : Nat, e <= 1 -> 0 < x -> 0 < y -> 0 < z ->
+    Nat.Coprime x y -> Nat.Coprime z x -> Nat.Coprime z y ->
+    Nat.Coprime z (x + y) ->
+      x ^ p + y ^ p != p ^ e * z ^ p * (x + y)
+
+def SFC (p q : Nat) : Prop :=
+  forall x y z e : Nat, e <= 1 -> 0 < x -> 0 < y -> 0 < z ->
+    Nat.Coprime x y -> Nat.Coprime z x -> Nat.Coprime z y ->
+    Nat.Coprime z (x + y) ->
+      x ^ p + y ^ p != p ^ e * z ^ q * (x + y)
+\end{verbatim}
+\end{quote}
+Это в точности уравнения статей, освобождённые от знаменателя. Есть два маленьких отличия от исходных статей, и оба не мешают выводу ВТФ:
+\begin{enumerate}
+\item в статьях $x,y,z$ --- ненулевые целые и допускается $y<0$ (с условием $x>|y|\ge1$), а у нас $x,y,z$ --- положительные натуральные;
+\item в статье 2509 показатель $q$ --- нечётное простое, а в нашей формулировке $q$ --- любое простое, отличное от $p$ (что даже сильнее).
+\end{enumerate}
+Для вывода ВТФ это не важно: редукция Барлоу--Абеля \texttt{barlow\_abel} даёт именно положительные натуральные $x,y,z$, и нужна только \texttt{SFT}. Заметим также, что в определениях \texttt{SFT}/\texttt{SFC} условия взаимной простоты $z$ с $x$, $y$, $x+y$ следуют из уравнения и $\gcd(x,y)=1$ (замечание \texttt{xpy} статьи), так что они не усиливают ограничение.
+
+Итак: сама ВТФ в Lean сформулирована правильно; наш каркас доказывает, что из сильной теоремы Ферма (\texttt{StrongFermatStatement}) следует \texttt{FermatLastTheorem}, но \texttt{StrongFermatStatement} и \texttt{StrongFermatCatalanStatement} остаются недоказанными гипотезами (в Lean это \texttt{Prop}-определения, а не аксиомы).

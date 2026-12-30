@@ -1,0 +1,28 @@
+\section{Как из сильных уравнений следует ВТФ (редукция Барлоу--Абеля)}
+\label{sec:barlow}
+
+Пусть $p>3$ --- простое и $a^p+b^p=c^p$ --- примитивное решение ($\gcd(a,b)=1$, $a,b,c>0$). Классическая редукция Барлоу--Абеля утверждает, что тогда существуют натуральные $x,y,z$ и $e\le1$, для которых
+\[
+x^p+y^p=p^e z^p(x+y)
+\]
+(то есть $S(x,y)=p^e z^p$), причём $\gcd(x,y)=1$, а $z$ взаимно просто с $x$, $y$ и $x+y$. Иными словами, из нарушения ВТФ следует решение сильного уравнения Ферма \eqref{eq:sft}. Эта редукция полностью формализована в Lean: теорема \texttt{Mihailescu.barlow\_abel}.
+
+Поэтому доказательство отсутствия решений у \eqref{eq:sft} автоматически доказывает ВТФ (для всех простых $p>3$). Случаи $p=3$ и $p=4$ уже есть в Mathlib (\texttt{fermatLastTheoremThree}, \texttt{fermatLastTheoremFour}). Аналогично, \eqref{eq:sfct} покрывает случай разных показателей $p\ne q$, но для ВТФ достаточно одной \eqref{eq:sft}.
+
+В Lean доказана условная теорема
+\[
+\texttt{flt\_of\_strongFermatStatement}:\quad \texttt{StrongFermatStatement}\to\texttt{FermatLastTheorem}.
+\]
+Здесь \texttt{StrongFermatStatement} --- это утверждение «для всех простых $p>3$ уравнение \eqref{eq:sft} не имеет решений», а \texttt{FermatLastTheorem} --- стандартное определение ВТФ из Mathlib. Условность честная: мы доказали, что из сильной теоремы Ферма следует ВТФ, но саму сильную теорему (и ВТФ) пока не доказали.
+
+Чуть подробнее о цепочке:
+\[
+\begin{gathered}
+\texttt{StrongFermatStatement}
+\xrightarrow{\ \texttt{BarlowAbelReduction}\ }
+\texttt{FermatLastTheoremFor }p\ (p>3)\\
+\xrightarrow{\ \texttt{of\_odd\_primes},\ p=3,4\ }
+\texttt{FermatLastTheorem}.
+\end{gathered}
+\]
+Редукция \texttt{BarlowAbelReduction} --- это утверждение: если у $a^p+b^p=c^p$ есть нетривиальное решение, то есть и решение \eqref{eq:sft}; она доказана безусловно (\texttt{barlowAbelReduction\_holds}) с помощью \texttt{barlow\_abel} и \texttt{primitive\_pow\_eq}.

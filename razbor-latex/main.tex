@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{vmargin=2.4cm,hmargin=2.5cm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\sloppy
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\KL}{KL}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\vp}{v_p}
+\newcommand{\vq}{v_q}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\DD}{\mathfrak{D}}
+\newcommand{\RR}{\mathfrak{R}}
+\newcommand{\PP}{\mathfrak{P}}
+\newcommand{\ida}{\mathfrak{a}}
+\newcommand{\idb}{\mathfrak{b}}
+\newcommand{\idp}{\mathfrak{p}}
+\newcommand{\idP}{\mathfrak{P}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Теорема}
+\newtheorem{lemma}{Лемма}
+\newtheorem{fact}{Факт}
+\theoremstyle{definition}
+\newtheorem{definition}{Определение}
+\newtheorem{remark}{Замечание}
+
+\title{Две статьи о сильном уравнении Ферма:\\ разбор <<как чайнику>>}
+\author{Перевод, все обозначения и логика доказательств\\ для студента мехмата после 2 курса}
+\date{30 декабря 2026 г.}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Разбираемые статьи:}
+P.~Mih\u{a}ilescu, \emph{The strong Fermat--Catalan Equation}, arXiv:2509.18275v1 (22.09.2025);
+B.~Bartolom\'e, P.~Mih\u{a}ilescu, \emph{Beyond and slightly aside of the Fermat Desert}, arXiv:2108.08572v4 (22.09.2025).
+
+\noindent\textbf{Дата разбора:} 30 декабря 2026 г. Исходники статей --- LaTeX-файлы \texttt{StrongFermatCatalan.tex} и \texttt{FermatDesert.tex}.
+
+\tableofcontents
+\newpage
+\input{01-vvedenie}
+\input{02-slovar}
+\input{03-obscheme}
+\input{04-2108}
+\input{05-2509}
+\input{06-barlowabel}
+\input{07-nahodki}
+\input{08-lean}
+\input{09-itogi}
+
+\end{document}

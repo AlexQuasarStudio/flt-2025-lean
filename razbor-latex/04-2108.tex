@@ -1,0 +1,133 @@
+\section{\texorpdfstring{Статья 2108.08572: случай $q=p$ (Strong Fermat)}{Статья 2108.08572: случай q = p (Strong Fermat)}}
+\label{sec:2108}
+
+\subsection{Постановка и теорема}
+
+Уравнение \eqref{eq:sft}:
+\[
+\frac{x^p+y^p}{x+y}=p^e z^p,\qquad x,y,z\in\Z\setminus\{0\},\quad \gcd(x,y,z)=1,\quad p>3\ \text{простое},\quad e\in\{0,1\}.
+\]
+\textbf{Теорема 1:} уравнение \eqref{eq:sft} не имеет целых решений. В доказательстве предполагается дополнительно $x>|y|\ge1$ (это можно обеспечить симметрией: $x$ и $y$ можно менять местами, а также одновременно менять оба знака).
+
+Классические факты, которыми пользуется статья: лемма Эйлера (общий делитель $S$ и $x+y$ делит $p$); факт Барлоу--Абеля: если $x^p+y^p=z^p$, то при $p\nmid x+y$ имеем $x+y=u^p$ и $S=v^p$, а при $p\mid x+y$ имеем $x+y=p^{p-1}u^p$ и $S=pv^p$. Плюс замечание: $z$ взаимно просто с $xy(x+y)$ (так как $\gcd(x+y,S)=1$).
+
+\subsection{Характеристическое число и лемма \texttt{aux1}}
+
+Определения:
+\[
+\alpha=\frac{y+\zeta x}{(1-\zeta)^e}\in\Z[\zeta],\qquad \mathfrak A=(\alpha,z).
+\]
+\textbf{Лемма \texttt{aux1}} (перевод):
+\begin{enumerate}
+\item $\alpha$ --- целый элемент $\Z[\zeta]$.
+\item Для $c\ne d$ идеалы $(\sigma_c(\alpha),\sigma_d(\alpha))=(1)$ взаимно просты.
+\item $\mathfrak A^p=(\alpha)$, $\Norm(\mathfrak A)=(z)$.
+\item $\alpha/\bar\alpha=\upsilon\cdot\frac{1+\zeta(x/y)}{1+\bar\zeta(x/y)}$, где $\upsilon=1$ при $e=0$ и $\upsilon=-\bar\zeta$ при $e=1$; при $e=0$
+\[
+\zeta^{x/(x+y)}\alpha=(x+y)\bigl(1+O(\lambda^2)\bigr).
+\]
+\end{enumerate}
+
+Доказательство п.~2: $\sigma_c(\alpha)-\sigma_d(\alpha)=(\zeta^c-\zeta^d)y$ для $e=0$ (и аналогично с $1-\zeta^c$ для $e=1$); выражение лежит в идеале $(\lambda y)$. Точно так же делится $x\lambda$; общий идеал делит $(x,y)(\lambda)=\wp$, но $\alpha$ взаимно прост с $p$, откуда идеал единичный. Мы уже отмечали: в формуле (twist) п.~4 перепутан знак; правильный знак --- $\zeta^{-x/(x+y)}$.
+
+\subsection{\texorpdfstring{От Штикельбергера к $\beta(t)$}{От Штикельбергера к beta(t)}}
+
+После леммы авторы переопределяют $\alpha=y+\zeta x$ для обоих $e$ (Definition \texttt{alredef}). Далее для $t\in J_k$ полагаем $\beta=\beta(t)$ --- число Якоби, порождающее $\mathfrak A^t$. Тогда при $e=0$ имеем $\beta(t)^p=\alpha^t$, а при $e=1$ из формул (\texttt{pm})--(\texttt{pt}) статьи получаем $\beta(t)^p=s(t)\alpha^t/p^k$; также $\lambda^t=s(t)p^k$, где $s(t)\in\{-1,1\}$. При $e=0$ верно $\beta(t)\bar\beta(t)=z^{2k}$.
+Лемма \texttt{psipol}: $K=xy(x+y)$ делит $\alpha^t-\sigma(\alpha^t)$ для всех $\sigma\ne1$. Это чисто сравнениями по модулям $x$, $y$, $x+y$.
+
+\subsection{\texorpdfstring{Лемма \texttt{cop}: идеалы $\DD_c$}{Лемма cop: идеалы D\_c}}
+
+Для $t\in J_k$, $w\in\{x,y,x+y\}$, $\sigma\in G\setminus\{1\}$ положим
+\[
+\Delta(\sigma)=\Psi_t-\sigma\Psi_t,\qquad \Psi_t=\alpha^t,
+\]
+\[
+\delta_c(\sigma)=\beta(t)-\zeta^c\sigma(\beta(t))\quad(c\in P),\qquad
+\DD_c(\sigma)=(w',\delta_c(\sigma)),\qquad
+\DD=\bigcap_{\sigma\in G}\DD_0(\sigma).
+\]
+\textbf{Лемма \texttt{cop}} (перевод):
+\begin{enumerate}
+\item Идеалы $\DD_a,\DD_b$ взаимно просты при $a\ne b$; для $\sigma=j$ они вещественны (то есть инвариантны относительно сопряжения) для всех $a\in P$.
+\item Произведение всех $\DD_a$ по $a\in P$ равно $(w')$.
+\item Идеал $\DD$ инвариантен относительно $G$, значит $\DD=(D)$ для некоторого натурального $D$; кроме того,
+\[
+\beta(t)\equiv\sigma(\beta(t))\equiv z^k\pmod{\DD}\qquad\text{для всех }\sigma\in G.
+\]
+\item Если $\mathfrak R\subset\Z[\zeta]$ --- простой идеал, делящий $w'$ и не делящий $\DD$, то найдутся $\sigma\in G$ и $a\in P^*$ с $\mathfrak R\mid\DD_a(\sigma)$.
+\end{enumerate}
+Смысл: произведение $\DD_a$ --- это $w'$ (без $p$-степени); $\DD$ --- «общая часть» всех $\DD_0(\sigma)$, и она оказывается рациональным числом $D$.
+
+\subsection{\texorpdfstring{Лемма \texttt{gcd0}: $D=1$}{Лемма gcd0: D = 1}}
+
+Предположим $D\ne1$. Выбираем $t\in J_k$ и пишем $t=t_1+t_2$, где $t_i\in I^+$ и $\varsigma(t_i)=k$ (в статье это обозначено $t_i\in I(k)$; они не обязаны лежать в $I_0$); тогда $t=t_1+k\,\mathrm{Norm}-\bar t_2$. Из п.~3 леммы \texttt{cop}:
+\[
+\sigma(\beta(t))\equiv z^k\pmod D,
+\]
+поэтому $\beta(t)-z^k=D\chi$ для некоторого $\chi\in\Z[\zeta]$. Подставляя $\beta(t)=\beta(t_1)\beta(t_2)$ и $z^k=\beta(t_2)^{1+j}$, получаем
+\[
+\beta(t_1)\bigl(\beta(t_2)-\bar\beta(t_1)\bigr)=D\chi.
+\]
+Поскольку $D\mid w'$, а $\beta\mid z^{2k}$, $\beta(t_1)$ взаимно прост с $D$, откуда $\beta(t_1)\mid\chi$; аналогично $\beta(t_2)\mid\chi$. Значит $\chi=\beta(t)\chi'$, и первоначальное равенство превращается в
+\[
+\beta(t)\cdot(1-D\chi')=z^k.
+\]
+Умножая на сопряжённое, получаем $(1-D\chi')^{1+j}=1$, поэтому $\mu=1-D\chi'$ --- корень из единицы (теорема Кронекера): $\mu=\pm\zeta^a$. Тогда $\beta(t)=\bar\mu z^k$; возводя в степень $2p$, получаем рациональное число, но $\beta(t)^{2p}=\alpha^{2t}$ не рационально по лемме \texttt{aux1}. Противоречие.
+
+Замечания: (1) здесь есть небольшой пробел --- не доказано, что $\beta(t_1)$ и $\beta(t_2)$ взаимно просты (оба делят степень $z$), хотя это нужно для перехода «$\beta(t_1)\mid\chi$ и $\beta(t_2)\mid\chi$ $\Rightarrow$ $\beta(t_1)\beta(t_2)\mid\chi$»; (2) для $t=\mathrm{Norm}$ (такое $t$ есть в $J_1$ при $p=5$) величина $\alpha^{2t}$ рациональна, так что этот шаг \texttt{gcd0} для такого $t$ не проходит --- нужен выбор $t$ с нерациональным $\alpha^{2t}$.
+
+\subsection{Лемма 6 (\texttt{gcd1}) и её доказательство}
+
+\textbf{Лемма 6 (\texttt{gcd1}).} Для $w'\in\{x',y',(x+y)'\}$ каждое простое $r\mid w'$ полностью расщепляется в $K^+$.
+
+\textbf{Перевод доказательства.} Пусть $t=t_1+t_2\in J_1$ и $r\mid w'$ --- простое. Предположим, что $r$ не расщепляется полностью в $K^+$; пусть $\mathfrak R\mid r$ --- простой идеал $K$ над $r$, $D_{\mathfrak R}\subset G$ --- его группа разложения. Для каждого $\tau\in G$ найдётся $a(\tau)\in P$ с $\mathfrak R\mid\DD_{a(\tau)}(\tau)$, поэтому
+\begin{equation}
+\label{eq:congrus}
+\beta(t)^{1-\tau}\equiv\zeta^{a(\tau)}\pmod{\mathfrak R}\qquad\text{для всех }\tau\in G.
+\end{equation}
+Выберем $\nu\in G$ так, чтобы $j\nu\in D_{\mathfrak R}$ (такой $\nu$ существует: берём любой элемент $D_{\mathfrak R}$ и умножаем на $j$). Элемент $\delta=j\nu$ фиксирует $\mathfrak R$. Применяя $\delta$ к \eqref{eq:congrus} и возводя \eqref{eq:congrus} в степень $\varpi(\nu)$, получаем
+\begin{equation}
+\label{eq:congruclean}
+\beta(t)^{(\varpi(\nu)-\nu)(1-\tau)}\equiv\zeta^{a(\tau)(\varpi(\nu)-\nu)}\equiv1\pmod{\mathfrak R}\qquad\text{для всех }\tau\in G.
+\end{equation}
+(Здесь используется $\bar\beta=z^2/\beta$ для $t\in J_1$ и сравнение $\varpi(\nu)\equiv\nu\pmod p$.) По замечанию~e1 можно выбрать $\nu$ так, что $\theta=(\varpi(\nu)-\nu)t\in J_k\setminus(p,\mathrm{Norm})I^+$. Тогда из \eqref{eq:congruclean} следует $\mathfrak R\mid\DD(\theta)$, но $\DD(\theta)=1$ по лемме \texttt{gcd0} --- противоречие. Значит, все $r\mid w'$ полностью расщепляются в $K^+$.
+
+Идея ясна: если бы $r$ не распадалось в $K^+$, то нашёлся бы элемент из $D_{\mathfrak R}$ (а именно $j\nu$), который благодаря сопряжению $\bar\beta=z^2/\beta$ превращает сравнение с $\zeta$ в сравнение с $1$, а это убивает $\mathfrak R$ через \texttt{gcd0}.
+
+\subsection{Финал: Proposition и Corollary}
+
+\textbf{Proposition \texttt{pmain}.} Пусть $K'=K/p^{\vp(K)}$ ($K$ без $p$-степени). Тогда все простые $r\mid K'$ полностью расщепляются в $K^+$, значит $r\equiv\pm1\pmod p$; если $r\mid K$, то либо $r\mid K'$, либо $r=p$.
+
+\textbf{Corollary \texttt{thm}.} Уравнение \eqref{eq:sft} не имеет решений при $p>3$, и теорема~1 верна. Доказательство: среди $x,y,x+y$ хотя бы одно чётно; так как $p$ нечётно, чётность сохраняется при удалении $p$-степени, поэтому $2\mid K'$. По \texttt{pmain} для $r=2$ должно быть $2\equiv\pm1\pmod p$, что невозможно при $p>3$ (ибо $2\equiv1$ значит $p\mid1$; $2\equiv-1$ значит $p\mid3$, откуда $p=3$). Противоречие.
+
+\subsection{Пробелы в 2108.08572 (наши находки)}
+
+В доказательстве леммы~6 мы видим три проблемы.
+
+\textbf{(a) Опечатка в знаке.} В статье написано $\varpi(\nu)+\nu$; при таком знаке правая часть равна
+\[
+\zeta^{a(\tau)(\varpi(\nu)+\nu)}=\zeta^{2a(\tau)\nu},
+\]
+что равно $1$ лишь при $a(\tau)\equiv0\pmod p$; тождественно $1$ это выражение не равно, и вывод неверен. Правильный показатель --- $\varpi(\nu)-\nu$: именно он появляется, когда к сравнению \eqref{eq:congrus} применяют $\delta=j\nu$ (что даёт $\beta^{-\nu(1-\tau)}\equiv\zeta^{-a\nu}$) и возводят \eqref{eq:congrus} в степень $\varpi(\nu)$. В Lean это формализовано как \texttt{companion\_sign\_obstruction}.
+
+\textbf{(b) Выбор $\nu$ не обоснован.} Замечание~e1 формулируется для фиксированного генератора $\sigma$ группы $G$ и утверждает, что $(\varpi(\sigma)-\sigma)t\ne0$ в $I_p$ для каждого $0\ne t\in J_1$ (при $p>5$); оно ничего не говорит о произвольном $\nu$ из косета $jD_{\mathfrak R}$. В лемме~6 нужно именно такое $\nu$; если $D_{\mathfrak R}$ --- собственная подгруппа, генератора $G$ в косете может не быть. Пример: $p=17$, $G\cong C_{16}=\langle\sigma\rangle$, $D_{\mathfrak R}=\langle\sigma^2\rangle$ (порядка $8$, содержит $j=\sigma^8$, но не содержит ни одного генератора $G$); к такому $\nu$ замечание~e1 не применимо. Это отмечено в Lean как \texttt{coset\_no\_generator}.
+
+Напомним обозначение: для $\theta=\sum n_c\sigma_c^{-1}$ положим $\chi_k(\theta)=\sum n_c c^{-k}\pmod p$. Тогда $\varepsilon_k t\ne0$ в $I_p$ равносильно $\chi_k(t)\ne0$; «активная компонента $k$» означает именно $\chi_k(t)\ne0$.
+
+\textbf{(c) При $p=5$ замечание~e1 ложно буквально.} Здесь $J_1=\{\mathrm{Norm}\}$ состоит из одного элемента, и его образ в $I/(p,\mathrm{Norm})I$ равен нулю: $\mathrm{Norm}=(1+j)\psi\in(p,\mathrm{Norm})I$. Поэтому для $\nu=\sigma_2,\sigma_3$ порядка $4$ имеем $(\varpi(\nu)-\nu)t=0$ в $I/(p,\mathrm{Norm})I$ для всех $t\in J_1$. В $J_2$ ($5$ элементов) подходит, например, $t=(0,1,3,4)$: $\varphi(t)=0$, $\chi_3(t)=2\ne0$.
+
+\textbf{(d) Техническая деталь.} $\varpi(\nu)\in\Z_p^\times$ --- $p$-адическое число, а не целое; поэтому $\theta=(\varpi(\nu)-\nu)t$ лежит в $\Z_p[G]$, а не в $\Z[G]$, и запись «$\theta\in J_k$» требует оговорки. Если $\nu=\sigma_c$ и заменить $\varpi(\nu)$ на целое $c\in\{1,\dots,p-1\}$, положив $B=c-\sigma_c\in\Z[G]$, то сравнение по модулю $(p,\mathrm{Norm})$ сохраняется и $\zeta^{a(\tau)B}=1$; но $Bt$ лежит не в $J_k$: $\varsigma(Bt)=2k(c-1)$, то есть $Bt\in J_{k(c-1)}$; положительность коэффициентов $Bt+p\,\mathrm{Norm}\,t$ нужно проверять отдельно.
+
+\textbf{С положительной стороны.} Мы проверили, что для $p=7,11,13,17,19,23$ замечание~e1 верна уже для $J_1$ (для каждого $\nu$ порядка $>2$ находится $t\in J_1$ с $(\varpi(\nu)-\nu)t\ne0$ в $I/(p,\mathrm{Norm})I$). Более того, для $p\ge7$ имеется явная конструкция $t\in J_1$ с активной компонентой $k=3$ (проверено перебором для $p\le97$). А именно, возьмём $d\equiv2/3\pmod p$ и зададим коэффициенты $n_c$ ($c\in\{1,\dots,p-1\}$) так:
+\[
+n_1=2,\quad n_{p-1}=0;\qquad n_2=2,\quad n_{p-2}=0;\qquad n_d=0,\quad n_{p-d}=2;
+\]
+(пары $\{\pm1\},\{\pm2\},\{\pm d\}$ различны при $p\ge7$), $t=\sum n_c\sigma_c^{-1}$. Тогда $t\in J_1$, $\chi_3(t)=2(1+\tfrac18-(\tfrac32)^3)=-\tfrac92\ne0$, и для любого $\nu$ с $\ord(\nu)>2$ имеем $(\varpi(\nu)-\nu)t\ne0$. Для косета $jD_{\mathfrak R}$ критерий таков:
+\[
+\exists\,\nu\in jD_{\mathfrak R}:\ (\varpi(\nu)-\nu)t\ne0
+\iff
+\exists\text{ активная нечётная }k\text{ с }|D_{\mathfrak R}|\nmid(k-1).
+\]
+Для нашего $t$ активна $k=3$, $k-1=2$, поэтому одна и та же конструкция работает для всех косетов с $|D_{\mathfrak R}|>2$ (включая $p=17$, $|D_{\mathfrak R}|=8$). Условия $\ord(\nu)>2$ для фиксированного $t$ недостаточно --- нужна именно активная $k$ с $\ord(\nu)\nmid(k-1)$.
+
+\textbf{Итог:} лемма~6 в 2108.08572 в текущем виде не доказана, но она ближе всех к починке: знак исправляется, для $p\ge7$ выбор $\nu$ и $t$ мы закрываем явной конструкцией (с оговоркой про целое $B$ и положительность $Bt$), а $p=5$ требует отдельного разбора через $J_2$.

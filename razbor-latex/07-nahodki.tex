@@ -1,0 +1,64 @@
+\section{Наши находки и проверка в Lean}
+\label{sec:nahodki}
+
+\subsection{Сводка ошибок и пробелов}
+
+\begin{itemize}
+\item \textbf{Знак в (twist), 2509.18275, лемма \texttt{aux1}, п.~4.} Утверждение
+\[
+\zeta^{x/(x+y)}\alpha=(x+y)\bigl(1+O(\lambda^2)\bigr)
+\]
+неверно; линейный коэффициент равен $-2x\pmod p$ (то есть $\alpha'=(x+y)-2x\lambda+O(\lambda^2)$). Контрпример: $p=5$, $x=y=1$:
+\[
+\zeta^3\alpha=(1-\lambda)^3(2-\lambda)=2-7\lambda+9\lambda^2-5\lambda^3+\lambda^4,
+\]
+линейный коэффициент $-7\not\equiv0\pmod5$. С правильным знаком $\zeta^{-3}$:
+\[
+(1-\lambda)^2(2-\lambda)=2-5\lambda+4\lambda^2-\lambda^3,
+\]
+линейный коэффициент $-5\equiv0\pmod5$. Формализовано: \texttt{twist\_sign\_error}, \texttt{twist\_corrected}.
+\item \textbf{Критический пробел в \texttt{gcd1}, 2509.18275.} Из $D=1$ и сравнений следует лишь $D_r\cap H'=\{1\}$, то есть $\ord_q(r)\mid\ord_p(r)$; шаг «значит, $\KL^{D_r}\supset K'$» неверен (контрпример $p=7$, $q=13$, $r=107$; игрушечный групповой контрпример $\Z/4\times\Z/6$). Формализовано: \texttt{split\_inference\_counterexample}, \texttt{split\_inference\_numeric\_counterexample}, \texttt{weak\_gcd1\_not\_enough}.
+\item \textbf{2108.08572, лемма~6.} Знак $\varpi(\nu)+\nu$ вместо $\varpi(\nu)-\nu$; замечание~e1 ложно при $p=5$ ($J_1=\{\mathrm{Norm}\}$, образ нулевой); выбор $\nu$ из косета $jD_{\mathfrak R}$ не обоснован (пример $p=17$, $D_{\mathfrak R}=\langle\sigma^2\rangle$); техническая проблема $\varpi(\nu)\in\Z_p\setminus\Z$. Формализовано: \texttt{companion\_sign\_obstruction}, \texttt{orderOf\_h\_dvd\_orderOf\_g}, \texttt{coset\_no\_generator}, \texttt{j1\_p5\_unique}.
+\item \textbf{Мелкие неточности.} Перепутаны $x$ и $y$ в лемме \texttt{aux1} п.~2 (2509); не доказана взаимная простота $\beta(t_1),\beta(t_2)$ в \texttt{gcd0}; и др.
+\end{itemize}
+
+\subsection{Что именно доказано в Lean}
+
+Проект: \texttt{mihailescu-lean} (репозиторий \texttt{flt-2025-lean}; Lean 4 v4.37.1, Mathlib rev v4.37.1). Всего около 1100 строк; \texttt{sorry}/\texttt{admit}/\texttt{axiom} отсутствуют. Проверка: \texttt{lake build}, затем \texttt{lake env lean CheckAxioms.lean} --- все аксиомы только \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.42\textwidth}p{0.42\textwidth}p{0.13\textwidth}@{}}
+\toprule
+\textbf{Название} & \textbf{Что утверждает} & \textbf{Файл}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{euler\_gcd} & Общий делитель $S$ и $x+y$ делит $p$ (лемма Эйлера) & Basic.lean\\
+\texttt{two\_dvd\_div\_prime\_pow} & $q$-свободная часть чётного числа при нечётном $q$ чётна & Basic.lean\\
+\texttt{two\_dvd\_K'} & $2\mid K'$ (чётность $q$-свободной части $K$) & Remarks.lean\\
+\texttt{final\_contradiction} & $2\mid K'$, все $r\mid K'$ равны $1\bmod q$ $\Rightarrow$ False & Remarks.lean\\
+\texttt{first\_order\_expansion} & Разложение $(1-L)^n(A-xL)$ по степеням $L$ & Remarks.lean\\
+\texttt{twist\_sign\_error}, \texttt{twist\_corrected} & Контрпример $p=5$ к (twist) и исправленный знак & Remarks.lean\\
+\texttt{split\_inference\_counterexample} & Групповой контрпример $\Z/4\times\Z/6$ & Remarks.lean\\
+\texttt{split\_inference\_}\allowbreak\texttt{numeric\_counterexample} & $p=7$, $q=13$, $r=107$: $\ord_{13}(107)\mid\ord_7(107)$, но $107\not\equiv1\pmod{13}$ & Remarks.lean\\
+\texttt{weak\_gcd1\_not\_enough} & $p=5$, $q=3$, $r=2$: $\ord_3(2)\mid\ord_5(2)$, но $2\not\equiv1\pmod3$ & Remarks.lean\\
+\texttt{j1\_p5\_unique} & При $p=5$ модуль $J_1$ состоит только из $\mathrm{Norm}$ & Remarks.lean\\
+\texttt{final\_contradiction\_pm} & Финал 2108: $2\mid K'$, все $r\mid K'$ равны $\pm1\bmod p$ $\Rightarrow$ False & Companion.lean\\
+\texttt{orderOf\_h\_dvd\_orderOf\_g} & $D\cap H'=\{1\}$ даёт лишь $\ord(h)\mid\ord(g)$ & Companion.lean\\
+\texttt{companion\_sign\_obstruction} & $\varpi(\nu)+\nu$ не даёт $\zeta^{a(\varpi(\nu)+\nu)}=1$ & Companion.lean\\
+\texttt{coset\_no\_generator} & $p=17$: в $\langle2\rangle\subset\Z/16$ есть $j=8$, но нет генератора & Companion.lean\\
+\texttt{odd\_add\_dvd\_pow\_add\_pow\_nat} & $x+y\mid x^n+y^n$ для нечётного $n$ & EulerNat.lean\\
+\texttt{euler\_gcd\_nat} & Лемма Эйлера в натуральной форме & EulerNat.lean\\
+\texttt{valuation\_one\_of\_dvd\_add} & Если $p\mid x+y$, то $p\mid S$ и $p^2\nmid S$ & EulerNat.lean\\
+\texttt{barlow\_abel} & Редукция Барлоу--Абеля & BarlowAbel.lean\\
+\texttt{primitive\_pow\_eq} & Сведение к примитивному решению ВТФ & Main.lean\\
+\texttt{barlowAbelReduction\_holds} & Редукция Барлоу--Абеля выполняется безусловно & Main.lean\\
+\texttt{flt\_of\_strongFermat} & \texttt{BarlowAbelReduction} $\to$ \texttt{StrongFermatStatement} $\to$ \texttt{FermatLastTheorem} & Reduction.lean\\
+\texttt{flt\_of\_strongFermatStatement} & \texttt{StrongFermatStatement} $\to$ \texttt{FermatLastTheorem} & Main.lean\\
+\texttt{flt\_of\_mihailescu\_claims} & \texttt{SFT} $\wedge$ \texttt{SFC} $\to$ \texttt{FermatLastTheorem} & Main.lean\\
+\end{longtable}
+\normalsize
+
+\textbf{Безусловные шаги:} лемма Эйлера, введение $p^e$, редукция Барлоу--Абеля, сведение к примитивному решению, финальная арифметика, а также точечные контрпримеры. \textbf{Условные:} \texttt{flt\_of\_strongFermatStatement} и \texttt{flt\_of\_mihailescu\_claims} (принимают сильные утверждения как гипотезы). \textbf{Не формализованы:} теория Штикельбергера, числа Якоби, поведение $\beta$ --- это годы работы; к тому же ключевые леммы статей не доказаны.
