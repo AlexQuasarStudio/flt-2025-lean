@@ -1,10 +1,13 @@
 # flt-2025-lean
 
 Разбор препринта П. Михайлеску «The strong Fermat–Catalan Equation»
-(arXiv:2509.18275v1, 22.09.2025) и частичная формализация в Lean 4.
+(arXiv:2509.18275v1, 22.09.2025), его парной статьи arXiv:2108.08572v4
+и частичная формализация в Lean 4.
 
 - Препринт: https://arxiv.org/abs/2509.18275
 - Отчёт о разборе: [REVIEW.md](REVIEW.md)
+- Парная статья: https://arxiv.org/abs/2108.08572 — разбор:
+  [COMPANION-2108.08572.md](COMPANION-2108.08572.md)
 
 ## Что в репозитории
 
@@ -15,6 +18,12 @@
   финал статьи), `first_order_expansion`, `twist_sign_error` и
   `twist_corrected` (ошибка знака в (twist)), `split_inference_counterexample`
   (групповой контрпример к выводу из Lemma `gcd1`), `two_dvd_K'`.
+- `MihailescuLean/Companion.lean` — парная статья arXiv:2108.08572 (случай
+  p = q): `final_contradiction_pm` (финал при r ≡ ±1 mod p),
+  `orderOf_h_dvd_orderOf_g` (D ∩ H′ = {1} даёт лишь ord(h) ∣ ord(g)),
+  `companion_sign_obstruction` (знак ϖ(ν)+ν вместо ϖ(ν)−ν),
+  `coset_no_generator` (в ZMod 16 подгруппа ⟨2⟩ содержит ȷ = 8, но не
+  содержит генератора G — контрпример к выбору ν из Remark e1).
 - `CheckAxioms.lean` — печать аксиом для всех теорем.
 - `REVIEW.md` — разбор: что доказано, найденные ошибки и идеи исправления.
 
@@ -50,6 +59,11 @@ lake env lean CheckAxioms.lean
    Контрпример к групповому шагу: G′ = ℤ/4, H′ = ℤ/6, D = ⟨(1,3)⟩.
    Формализовано: `split_inference_counterexample`.
    Требуется новый математический аргумент; в v1 теорема 1 не доказана.
+5. **Парная статья 2108.08572** (случай p = q): арифметический финал при
+   r ≡ ±1 mod p (`final_contradiction_pm`), теорема о порядках
+   (`orderOf_h_dvd_orderOf_g`), знак `ϖ(ν)+ν` вместо `ϖ(ν)−ν`
+   (`companion_sign_obstruction`) и coset-контрпример к выбору ν при p = 17
+   (`coset_no_generator`).
 
 Глубокая часть статьи (идеал Штикельбергера, якобиевы суммы, поля классов)
 не формализована.
