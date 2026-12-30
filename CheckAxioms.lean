@@ -7,6 +7,7 @@ import MihailescuLean
 #print axioms Mihailescu.twist_sign_error
 #print axioms Mihailescu.twist_corrected
 #print axioms Mihailescu.split_inference_counterexample
+#print axioms Mihailescu.weak_gcd1_not_enough
 #print axioms Mihailescu.two_dvd_K'
 #print axioms Mihailescu.final_contradiction_pm
 #print axioms Mihailescu.orderOf_h_dvd_orderOf_g

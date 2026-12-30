@@ -110,6 +110,21 @@ theorem split_inference_counterexample :
       (∃ k : Fin 4, (3 * (k : ℕ) : ZMod 6) ≠ 0) := by
   decide
 
+/-- Numeric obstruction to a weak repair of `gcd1`.
+
+The weak conclusion that survives the proof of Lemma `gcd1` is
+`ord_q(r) ∣ ord_p(r)` for `r | K'`.  This does not contradict the
+requirement `r ≡ 1 (mod q)` that Corollary `thm` needs:
+for `p = 5`, `q = 3`, `r = 2`, `ord_3(2) = 2` divides `ord_5(2) = 4`,
+yet `2 % 3 ≠ 1`.  So the weak conclusion, even taken for the prime
+`r = 2` that closes the argument, leaves `p = 5`, `q = 3` undecided
+(and in fact no `q` is forbidden for `p = 5` among primes `< 100`). -/
+theorem weak_gcd1_not_enough :
+    (2 : ℕ) ^ 2 % 3 = 1 ∧ (2 : ℕ) ^ 1 % 3 ≠ 1 ∧
+    (2 : ℕ) ^ 4 % 5 = 1 ∧ (2 : ℕ) ^ 2 % 5 ≠ 1 ∧ (2 : ℕ) ^ 1 % 5 ≠ 1 ∧
+    2 ∣ 4 ∧ (2 : ℕ) % 3 ≠ 1 := by
+  decide
+
 /-- The parity input of Corollary `thm`: for coprime non-zero natural `x, y`
 and an odd `q`, the `q`-free part
 `K' = x' * y' * (x+y)'` (with `v' = v / q^(v_q(v))`) is even. -/

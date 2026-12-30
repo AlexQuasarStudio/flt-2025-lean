@@ -17,7 +17,8 @@
 - `MihailescuLean/Remarks.lean` — `final_contradiction` (арифметический
   финал статьи), `first_order_expansion`, `twist_sign_error` и
   `twist_corrected` (ошибка знака в (twist)), `split_inference_counterexample`
-  (групповой контрпример к выводу из Lemma `gcd1`), `two_dvd_K'`.
+  (групповой контрпример к выводу из Lemma `gcd1`), `weak_gcd1_not_enough`
+  (ord_q(r) ∣ ord_p(r) недостаточно: p = 5, q = 3, r = 2), `two_dvd_K'`.
 - `MihailescuLean/Companion.lean` — парная статья arXiv:2108.08572 (случай
   p = q): `final_contradiction_pm` (финал при r ≡ ±1 mod p),
   `orderOf_h_dvd_orderOf_g` (D ∩ H′ = {1} даёт лишь ord(h) ∣ ord(g)),
@@ -38,6 +39,8 @@
   Подробности: [FLT-SKELETON.md](FLT-SKELETON.md).
 - `CheckAxioms.lean` — печать аксиом для всех теорем.
 - `REVIEW.md` — разбор: что доказано, найденные ошибки и идеи исправления.
+- `FORCING-REPORT.md` — единый отчёт активного форсинга пробелов (30.12.2026):
+  что доказано, какие контрпримеры найдены, что осталось открытым.
 
 ## Сборка
 
