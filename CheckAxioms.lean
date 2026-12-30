@@ -9,10 +9,14 @@ import MihailescuLean
 #print axioms Mihailescu.split_inference_counterexample
 #print axioms Mihailescu.split_inference_numeric_counterexample
 #print axioms Mihailescu.j1_p5_unique
+#print axioms Mihailescu.j2_p5_enumeration
+#print axioms Mihailescu.j2_p5_test_t0134
+#print axioms Mihailescu.old_construction_p11_not_in_J1
 #print axioms Mihailescu.weak_gcd1_not_enough
 #print axioms Mihailescu.two_dvd_K'
 #print axioms Mihailescu.final_contradiction_pm
 #print axioms Mihailescu.orderOf_h_dvd_orderOf_g
+#print axioms Mihailescu.orderOf_h_dvd_orderOf_g_iff
 #print axioms Mihailescu.companion_sign_obstruction
 #print axioms Mihailescu.coset_no_generator
 #print axioms Mihailescu.flt_of_strongFermat

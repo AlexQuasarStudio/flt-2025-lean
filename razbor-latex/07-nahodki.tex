@@ -24,7 +24,7 @@
 
 \subsection{Что именно доказано в Lean}
 
-Проект: \texttt{mihailescu-lean} (репозиторий \texttt{flt-2025-lean}; Lean 4 v4.37.1, Mathlib rev v4.37.1). Всего около 1100 строк; \texttt{sorry}/\texttt{admit}/\texttt{axiom} отсутствуют. Проверка: \texttt{lake build}, затем \texttt{lake env lean CheckAxioms.lean} --- все аксиомы только \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+Проект: \texttt{mihailescu-lean} (репозиторий \texttt{flt-2025-lean}; Lean 4 v4.37.1, Mathlib rev v4.37.1). Всего около 1150 строк; \texttt{sorry}/\texttt{admit}/\texttt{axiom} отсутствуют. Проверка: \texttt{lake build}, затем \texttt{lake env lean CheckAxioms.lean} --- все аксиомы только \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
 
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -45,8 +45,12 @@
 \texttt{split\_inference\_}\allowbreak\texttt{numeric\_counterexample} & $p=7$, $q=13$, $r=107$: $\ord_{13}(107)\mid\ord_7(107)$, но $107\not\equiv1\pmod{13}$ & Remarks.lean\\
 \texttt{weak\_gcd1\_not\_enough} & $p=5$, $q=3$, $r=2$: $\ord_3(2)\mid\ord_5(2)$, но $2\not\equiv1\pmod3$ & Remarks.lean\\
 \texttt{j1\_p5\_unique} & При $p=5$ модуль $J_1$ состоит только из $\mathrm{Norm}$ & Remarks.lean\\
+\texttt{j2\_p5\_enumeration} & При $p=5$ модуль $J_2$ состоит из 5 перечисленных элементов & Remarks.lean\\
+\texttt{j2\_p5\_test\_t0134} & $t=(0,1,3,4)\in J_2$: $\varphi(t)=0$, $\chi_3(t)=2$ & Remarks.lean\\
+\texttt{old\_construction\_p11\_not\_in\_J1} & Старая конструкция $t\in J_1$ неверна уже при $p=11$ & Remarks.lean\\
 \texttt{final\_contradiction\_pm} & Финал 2108: $2\mid K'$, все $r\mid K'$ равны $\pm1\bmod p$ $\Rightarrow$ False & Companion.lean\\
 \texttt{orderOf\_h\_dvd\_orderOf\_g} & $D\cap H'=\{1\}$ даёт лишь $\ord(h)\mid\ord(g)$ & Companion.lean\\
+\texttt{orderOf\_h\_dvd\_orderOf\_g\_iff} & $D\cap H'=\{1\}$ равносильно $\ord(h)\mid\ord(g)$ & Companion.lean\\
 \texttt{companion\_sign\_obstruction} & $\varpi(\nu)+\nu$ не даёт $\zeta^{a(\varpi(\nu)+\nu)}=1$ & Companion.lean\\
 \texttt{coset\_no\_generator} & $p=17$: в $\langle2\rangle\subset\Z/16$ есть $j=8$, но нет генератора & Companion.lean\\
 \texttt{odd\_add\_dvd\_pow\_add\_pow\_nat} & $x+y\mid x^n+y^n$ для нечётного $n$ & EulerNat.lean\\

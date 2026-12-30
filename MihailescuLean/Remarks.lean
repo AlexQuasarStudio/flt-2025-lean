@@ -133,6 +133,40 @@ theorem j1_p5_unique (n1 n2 n3 n4 : ℕ)
     n1 = 1 ∧ n2 = 1 ∧ n3 = 1 ∧ n4 = 1 := by
   omega
 
+/-- For `p = 5`, the module `J_2` has exactly five elements: writing
+`θ = n_1 σ_1^{-1} + ... + n_4 σ_4^{-1}`, the conditions
+`n_c + n_{5-c} = 4` and `φ(θ) = n_1 + 3 n_2 + 2 n_3 + 4 n_4 ≡ 0 (mod 5)`
+leave the five tuples listed below (including `2·Norm = (2,2,2,2)`).
+This is the combinatorial part of the `p = 5` fix of Remark e1 via `J_2`. -/
+theorem j2_p5_enumeration (n1 n2 n3 n4 : ℕ)
+    (h1 : n1 ≤ 4) (h2 : n2 ≤ 4) (h3 : n3 ≤ 4) (h4 : n4 ≤ 4)
+    (h14 : n1 + n4 = 4) (h23 : n2 + n3 = 4)
+    (hphi : (n1 + 3 * n2 + 2 * n3 + 4 * n4) % 5 = 0) :
+    (n1 = 0 ∧ n2 = 1 ∧ n3 = 3 ∧ n4 = 4) ∨
+    (n1 = 1 ∧ n2 = 4 ∧ n3 = 0 ∧ n4 = 3) ∨
+    (n1 = 2 ∧ n2 = 2 ∧ n3 = 2 ∧ n4 = 2) ∨
+    (n1 = 3 ∧ n2 = 0 ∧ n3 = 4 ∧ n4 = 1) ∨
+    (n1 = 4 ∧ n2 = 3 ∧ n3 = 1 ∧ n4 = 0) := by
+  interval_cases n1 <;> interval_cases n2 <;> omega
+
+/-- The test vector `t = (0,1,3,4) ∈ J_2` for `p = 5`: its Fermat quotient
+vanishes, while `χ_3(t) = 2 ≠ 0 (mod 5)`; this is the vector that replaces
+`J_1 = {Norm}` in the `p = 5` case of the Lemma 6 fix. -/
+theorem j2_p5_test_t0134 :
+    ((0 : ℕ) + 3 * 1 + 2 * 3 + 4 * 4) % 5 = 0 ∧
+      ((0 : ℕ) + 1 * 2 + 3 * 3 + 4 * 4) % 5 = 2 := by
+  decide
+
+/-- The explicit coefficient vector from the first wave for `p = 11`
+(`n_1 = n_2 = n_3 = 2`, all other coefficients zero) does not have constant
+relative weight `2`: at `c = 4` we have `n_4 + n_7 = 0 ≠ 2`. Thus it is not
+an element of `J_1` for `p = 11` (the correct construction uses
+`ψ_1 + σ_b ψ_2`). -/
+theorem old_construction_p11_not_in_J1 :
+    (let n : ℕ → ℕ := fun c => if c = 1 ∨ c = 2 ∨ c = 3 then 2 else 0
+     n 4 + n 7 ≠ 2) := by
+  decide
+
 /-- Numeric obstruction to a weak repair of `gcd1`.
 
 The weak conclusion that survives the proof of Lemma `gcd1` is

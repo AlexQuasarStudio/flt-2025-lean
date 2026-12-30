@@ -43,6 +43,20 @@ theorem orderOf_h_dvd_orderOf_g {G H : Type*} [Group G] [Group H]
   have hg : g ^ orderOf g = 1 := pow_orderOf_eq_one g
   exact orderOf_dvd_of_pow_eq_one (hD (orderOf g) hg)
 
+/-- Converse to `orderOf_h_dvd_orderOf_g`: for `D = ⟨(g,h)⟩ ≤ G × H`, the
+condition `D ∩ ({1} × H) = {1}` is *equivalent* to `orderOf h ∣ orderOf g`.
+Thus the intersection condition carries exactly the information
+`ord_q(r) ∣ ord_p(r)` and nothing more. -/
+theorem orderOf_h_dvd_orderOf_g_iff {G H : Type*} [Group G] [Group H]
+    (g : G) (h : H) :
+    (∀ k : ℕ, g ^ k = 1 → h ^ k = 1) ↔ orderOf h ∣ orderOf g := by
+  constructor
+  · intro hD
+    exact orderOf_dvd_of_pow_eq_one (hD (orderOf g) (pow_orderOf_eq_one g))
+  · intro hdvd k hk
+    exact (orderOf_dvd_iff_pow_eq_one (x := h)).mp
+      (dvd_trans hdvd ((orderOf_dvd_iff_pow_eq_one (x := g)).mpr hk))
+
 /-- Sign defect in the proof of Lemma 6 of 2108.08572: the paper raises the
 congruence to the exponent `ϖ(ν) + ν` and claims `ζ^{a(τ)(ϖ(ν)+ν)} ≡ 1`.
 Since `ϖ(ν) ≡ ν (mod p)`, this exponent is `2ν (mod p)`, and for odd `p`
