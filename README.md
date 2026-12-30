@@ -24,6 +24,18 @@
   `companion_sign_obstruction` (знак ϖ(ν)+ν вместо ϖ(ν)−ν),
   `coset_no_generator` (в ZMod 16 подгруппа ⟨2⟩ содержит ȷ = 8, но не
   содержит генератора G — контрпример к выбору ν из Remark e1).
+- `MihailescuLean/FLT/Definitions.lean` — `SFT p`, `SFC p q`,
+  `StrongFermatStatement`, `StrongFermatCatalanStatement`.
+- `MihailescuLean/FLT/EulerNat.lean` — `odd_add_dvd_pow_add_pow_nat`,
+  `euler_gcd_nat`, `valuation_one_of_dvd_add` (p ∣ S и p² ∤ S при p ∣ x+y).
+- `MihailescuLean/FLT/BarlowAbel.lean` — `barlow_abel` (полная редукция
+  Barlow–Abel: примитивное решение `a^p+b^p=c^p` даёт решение SFT с e ≤ 1).
+- `MihailescuLean/FLT/Reduction.lean` — `BarlowAbelReduction`,
+  `flt_of_strongFermat`.
+- `MihailescuLean/FLT/Main.lean` — `primitive_pow_eq`, `barlowAbelReduction_holds`,
+  `flt_of_strongFermatStatement : StrongFermatStatement → FermatLastTheorem`,
+  `flt_of_mihailescu_claims : StrongFermatStatement ∧ StrongFermatCatalanStatement → FermatLastTheorem`.
+  Подробности: [FLT-SKELETON.md](FLT-SKELETON.md).
 - `CheckAxioms.lean` — печать аксиом для всех теорем.
 - `REVIEW.md` — разбор: что доказано, найденные ошибки и идеи исправления.
 
@@ -67,3 +79,15 @@ lake env lean CheckAxioms.lean
 
 Глубокая часть статьи (идеал Штикельбергера, якобиевы суммы, поля классов)
 не формализована.
+
+
+## Каркас доказательства ВТФ (`MihailescuLean/FLT/`)
+
+Безусловно доказано: `barlow_abel` (редукция Barlow–Abel), `primitive_pow_eq`,
+`barlowAbelReduction_holds` и условная теорема
+
+`theorem flt_of_strongFermatStatement (hSFT : StrongFermatStatement) : FermatLastTheorem`
+
+(и её вариант `flt_of_mihailescu_claims` с `StrongFermatStatement ∧ StrongFermatCatalanStatement`).
+Не доказаны сами `StrongFermatStatement` и `StrongFermatCatalanStatement` —
+это основные утверждения препринтов. См. [FLT-SKELETON.md](FLT-SKELETON.md).
