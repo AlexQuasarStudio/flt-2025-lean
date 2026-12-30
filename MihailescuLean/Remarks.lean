@@ -110,6 +110,29 @@ theorem split_inference_counterexample :
       (∃ k : Fin 4, (3 * (k : ℕ) : ZMod 6) ≠ 0) := by
   decide
 
+/-- Numeric counterexample to the group-theoretic inference in Lemma `gcd1`:
+`p = 7`, `q = 13`, `r = 107`.  Since `107 = 2 (mod 7)` has order `3` mod `7`
+and `107 = 3 (mod 13)` has order `3` mod `13`, we have
+`ord_13(107) = 3 | 3 = ord_7(107)`, so `D_P ∩ H' = {1}` holds; but
+`107 ≠ 1 (mod 13)`, so `r` does not split completely in `K'`. -/
+theorem split_inference_numeric_counterexample :
+    (2 : ℕ) ^ 3 % 7 = 1 ∧ (2 : ℕ) ^ 1 % 7 ≠ 1 ∧ (2 : ℕ) ^ 2 % 7 ≠ 1 ∧
+    (3 : ℕ) ^ 3 % 13 = 1 ∧ (3 : ℕ) ^ 1 % 13 ≠ 1 ∧ (3 : ℕ) ^ 2 % 13 ≠ 1 ∧
+    (107 : ℕ) % 7 = 2 ∧ (107 : ℕ) % 13 = 3 ∧ (107 : ℕ) % 13 ≠ 1 := by
+  decide
+
+/-- For `p = 5`, the module `J_1` consists of a single element `Norm`:
+writing `θ = n_1 σ_1^{-1} + n_2 σ_2^{-1} + n_3 σ_3^{-1} + n_4 σ_4^{-1}`,
+the conditions `θ ∈ I_0^+` with relative weight `2` give `n_1 + n_4 = 2` and
+`n_2 + n_3 = 2`, and `φ(θ) = n_1 + 3 n_2 + 2 n_3 + 4 n_4 ≡ 0 (mod 5)` forces
+`n_1 = n_2 = n_3 = n_4 = 1`.  This is the combinatorial part of the
+`p = 5` counterexample to Remark `e1`. -/
+theorem j1_p5_unique (n1 n2 n3 n4 : ℕ)
+    (h14 : n1 + n4 = 2) (h23 : n2 + n3 = 2)
+    (hphi : (n1 + 3 * n2 + 2 * n3 + 4 * n4) % 5 = 0) :
+    n1 = 1 ∧ n2 = 1 ∧ n3 = 1 ∧ n4 = 1 := by
+  omega
+
 /-- Numeric obstruction to a weak repair of `gcd1`.
 
 The weak conclusion that survives the proof of Lemma `gcd1` is
