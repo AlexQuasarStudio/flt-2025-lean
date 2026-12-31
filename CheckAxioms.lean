@@ -28,3 +28,10 @@ import MihailescuLean
 #print axioms Mihailescu.barlowAbelReduction_holds
 #print axioms Mihailescu.flt_of_strongFermatStatement
 #print axioms Mihailescu.flt_of_mihailescu_claims
+#print axioms Mihailescu.odd_div_iff_factorization_two_eq
+#print axioms Mihailescu.even_of_even_of_odd_div
+#print axioms Mihailescu.exists_pow_eq_one_ne_one_of_not_dvd
+#print axioms Mihailescu.orderOf_zmod_dvd_of_mod_pow_eq_one
+#print axioms Mihailescu.local_model_73_7_2_orders
+#print axioms Mihailescu.weak_gcd1_even_quotient
+#print axioms Mihailescu.gprim_counterexample_p5

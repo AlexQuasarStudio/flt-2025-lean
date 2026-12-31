@@ -133,4 +133,40 @@ lemma two_dvd_div_prime_pow {q v : ℕ} (hq : Odd q) (h2 : 2 ∣ v) :
     2 ∣ v / q ^ v.factorization q :=
   odd_dvd_half (hq.pow) (Nat.ordProj_dvd v q) h2
 
+/-- For `h ∣ f` and `f ≠ 0`: the quotient `f / h` is odd exactly when the
+2-adic valuations of `f` and `h` agree.  This is the parity form of the
+`gcd1` condition `f / h` odd (`f = ord_p(r)`, `h = ord_q(r)`). -/
+theorem odd_div_iff_factorization_two_eq {f h : ℕ} (hh : h ∣ f) (hf : f ≠ 0) :
+    Odd (f / h) ↔ f.factorization 2 = h.factorization 2 := by
+  obtain ⟨m, rfl⟩ := hh
+  have hm0 : m ≠ 0 := by
+    intro hm
+    apply hf
+    simp [hm]
+  have hh0 : h ≠ 0 := by
+    intro h0
+    apply hf
+    simp [h0]
+  have hdiv : h * m / h = m := by
+    rw [Nat.mul_div_right _ (Nat.zero_lt_of_ne_zero hh0)]
+  have hfac : (h * m).factorization 2 = h.factorization 2 + m.factorization 2 := by
+    rw [Nat.factorization_mul hh0 hm0]
+    rfl
+  have hzero : m.factorization 2 = 0 ↔ Odd m := by
+    have hf0 : m.factorization 2 = 0 ↔ ¬ 2 ∣ m := by
+      rw [Nat.factorization_eq_zero_iff]
+      simp [Nat.prime_two, hm0]
+    rw [hf0, ← Nat.not_even_iff_odd, even_iff_two_dvd]
+  rw [hdiv, hfac, add_eq_left, hzero]
+
+/-- Consequence: if `f` is even, `h ∣ f`, and `f / h` is odd, then `h` is even. -/
+theorem even_of_even_of_odd_div {f h : ℕ} (hh : h ∣ f) (hf : Even f)
+    (hodd : Odd (f / h)) : Even h := by
+  by_contra hhe
+  have hho : Odd h := Nat.not_even_iff_odd.mp hhe
+  have hfo : Odd f := by
+    rw [← Nat.div_mul_cancel hh]
+    exact hodd.mul hho
+  exact (Nat.not_even_iff_odd.mpr hfo) hf
+
 end Mihailescu

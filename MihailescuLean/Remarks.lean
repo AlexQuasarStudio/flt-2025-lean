@@ -197,4 +197,21 @@ lemma two_dvd_K' (q x y : ℕ) (hq : Odd q) (hx : x ≠ 0) (hy : y ≠ 0) :
       have hxy2 : 2 ∣ x + y := Nat.dvd_of_mod_eq_zero (by omega)
       exact dvd_mul_of_dvd_right (two_dvd_div_prime_pow hq hxy2) _
 
+/-- Counterexample to the primitive version `G_prim` of Lemma G at `p = 5`:
+take `t = (0,1,3,4) ∈ J_2` and `θ = (2 − σ₂)t + 5·Norm·2·4`.
+The coefficient vector of `(2 − σ₂)t` is `(−1, −2, 6, 5)` (indexed by
+`c = 1, 2, 3, 4`), so `θ = (39, 38, 46, 45)`, which is positive and satisfies
+`φ(θ) = 0` and `χ₃(θ) = 3 ≠ 0 (mod 5)`.  Hence `θ ∈ J_K` with
+`K = 2(1 + 5·4) = 42` and the class of `θ` in `I/(5, Norm)I` is nonzero
+(primitive).  Yet in any hypothetical solution with an even
+`w ∈ {x, y, x+y}`, one has `2 ∣ w'`, and for `ℜ ∣ 2` the Frobenius `σ₂` gives
+`β(θ) = β(t)^{2−σ₂} ≡ 1 (mod ℜ)`, hence `ℜ ∣ D(θ)` and `D(θ) ≠ 1`.
+Thus the unrestricted `G_prim` is false. -/
+theorem gprim_counterexample_p5 :
+    ((2 : ℤ) * 0 - 1 + 40 = 39) ∧ ((2 : ℤ) * 1 - 4 + 40 = 38) ∧
+    ((2 : ℤ) * 3 - 0 + 40 = 46) ∧ ((2 : ℤ) * 4 - 3 + 40 = 45) ∧
+    (39 + 3 * 38 + 2 * 46 + 4 * 45) % 5 = 0 ∧
+    (39 * 1 + 38 * 2 + 46 * 3 + 45 * 4) % 5 = 3 := by
+  decide
+
 end Mihailescu

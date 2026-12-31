@@ -119,4 +119,44 @@ theorem coset_no_generator :
     rw [h] at hdvd
     norm_num at hdvd
 
+/-- Contrapositive witness for `D ∩ ({1} × H) = {1}`: if `orderOf h ∤ orderOf g`,
+then `g ^ orderOf g = 1` but `h ^ orderOf g ≠ 1`, so the cyclic subgroup
+`⟨(g, h)⟩` meets `{1} × H` nontrivially.  Equivalently, the condition
+`D ∩ H = {1}` forces `orderOf h ∣ orderOf g`. -/
+theorem exists_pow_eq_one_ne_one_of_not_dvd {G H : Type*} [Group G] [Group H]
+    (g : G) (h : H) (hndvd : ¬ orderOf h ∣ orderOf g) :
+    ∃ k : ℕ, g ^ k = 1 ∧ h ^ k ≠ 1 := by
+  refine ⟨orderOf g, pow_orderOf_eq_one g, ?_⟩
+  intro hk
+  exact hndvd (orderOf_dvd_of_pow_eq_one hk)
+
+/-- Bridge from the congruence `r ^ f ≡ 1 (mod q)` to divisibility of the
+multiplicative order of `r` in `ZMod q`: this is the step turning the
+`gcd1` comparison `q ∣ r^f − 1` into `ord_q(r) ∣ f = ord_p(r)`. -/
+theorem orderOf_zmod_dvd_of_mod_pow_eq_one {q r f : ℕ} (_hq : q.Prime)
+    (h : r ^ f % q = 1) : orderOf (r : ZMod q) ∣ f := by
+  rw [orderOf_dvd_iff_pow_eq_one]
+  calc
+    (r : ZMod q) ^ f = ((r ^ f : ℕ) : ZMod q) := by norm_num
+    _ = ((r ^ f % q : ℕ) : ZMod q) := by rw [ZMod.natCast_mod]
+    _ = ((1 : ℕ) : ZMod q) := by rw [h]
+    _ = 1 := by norm_num
+
+/-- Local model `(p, q, r) = (73, 7, 2)` of the `gcd1` analysis:
+`ord_73(2) = 9`, `ord_7(2) = 3`, so `h = 3 ∣ 9 = f` and `f / h = 3` is odd,
+while `73 % 7 = 3 ≠ 1` (so `r = 2` is not `1 mod q`-compatible: indeed
+`2 % 7 ≠ 1`).  This is the arithmetic core of the linear model showing that
+local congruences alone do not force `r ≡ 1 (mod q)`. -/
+theorem local_model_73_7_2_orders :
+    (2 : ℕ) ^ 9 % 73 = 1 ∧ (2 : ℕ) ^ 3 % 73 ≠ 1 ∧ (2 : ℕ) ^ 1 % 73 ≠ 1 ∧
+    (2 : ℕ) ^ 3 % 7 = 1 ∧ (2 : ℕ) ^ 1 % 7 ≠ 1 ∧
+    3 ∣ 9 ∧ Odd (9 / 3) ∧ (73 : ℕ) % 7 ≠ 1 ∧ (2 : ℕ) % 7 ≠ 1 := by
+  decide
+
+/-- The small weak-`gcd1` witness `(p, q, r) = (5, 3, 2)`: `h = 2 ∣ 4 = f`,
+but `f / h = 2` is even (the odd-quotient condition fails). -/
+theorem weak_gcd1_even_quotient :
+    2 ∣ 4 ∧ ¬ Odd (4 / 2) ∧ (2 : ℕ) % 3 ≠ 1 := by
+  decide
+
 end Mihailescu
