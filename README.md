@@ -16,12 +16,16 @@
   `two_dvd_div_prime_pow`.
 - `MihailescuLean/Remarks.lean` — `final_contradiction` (арифметический
   финал статьи), `first_order_expansion`, `twist_sign_error` и
-  `twist_corrected` (ошибка знака в (twist)), `split_inference_counterexample`
-  (групповой контрпример к выводу из Lemma `gcd1`), `weak_gcd1_not_enough`
-  (ord_q(r) ∣ ord_p(r) недостаточно: p = 5, q = 3, r = 2), `two_dvd_K'`.
+  `twist_corrected` (ошибка знака в (twist)), `split_inference_counterexample`,
+  `split_inference_numeric_counterexample` (p = 7, q = 13, r = 107),
+  `weak_gcd1_not_enough` (ord_q(r) ∣ ord_p(r) недостаточно: p = 5, q = 3, r = 2),
+  `j1_p5_unique`, `j2_p5_enumeration`, `j2_p5_test_t0134`,
+  `old_construction_p11_not_in_J1` (старая формула для t ∈ J₁ неверна при p = 11),
+  `two_dvd_K'`.
 - `MihailescuLean/Companion.lean` — парная статья arXiv:2108.08572 (случай
   p = q): `final_contradiction_pm` (финал при r ≡ ±1 mod p),
-  `orderOf_h_dvd_orderOf_g` (D ∩ H′ = {1} даёт лишь ord(h) ∣ ord(g)),
+  `orderOf_h_dvd_orderOf_g` и `orderOf_h_dvd_orderOf_g_iff`
+  (D ∩ H′ = {1} равносильно ord(h) ∣ ord(g)),
   `companion_sign_obstruction` (знак ϖ(ν)+ν вместо ϖ(ν)−ν),
   `coset_no_generator` (в ZMod 16 подгруппа ⟨2⟩ содержит ȷ = 8, но не
   содержит генератора G — контрпример к выбору ν из Remark e1).
@@ -39,8 +43,10 @@
   Подробности: [FLT-SKELETON.md](FLT-SKELETON.md).
 - `CheckAxioms.lean` — печать аксиом для всех теорем.
 - `REVIEW.md` — разбор: что доказано, найденные ошибки и идеи исправления.
-- `FORCING-REPORT.md` — единый отчёт активного форсинга пробелов (30.12.2026):
+- `FORCING-REPORT.md` — единый отчёт активного форсинга пробелов:
   что доказано, какие контрпримеры найдены, что осталось открытым.
+- `razbor-mihailesku-2025.pdf` и `razbor-latex/` — русский обзор обеих статей
+  (24 страницы, LaTeX-исходники).
 
 ## Сборка
 
@@ -72,13 +78,28 @@ lake env lean CheckAxioms.lean
 4. **Критический пробел в Lemma `gcd1`**: из `D_℘ ∩ H′ = {1}` не следует
    полная разложимость r в K′ (это даёт лишь `ord_q(r) ∣ ord_p(r)`).
    Контрпример к групповому шагу: G′ = ℤ/4, H′ = ℤ/6, D = ⟨(1,3)⟩.
-   Формализовано: `split_inference_counterexample`.
-   Требуется новый математический аргумент; в v1 теорема 1 не доказана.
+   Формализовано: `split_inference_counterexample`, `split_inference_numeric_counterexample`.
+   Доказано необходимое условие `h ∣ f`, где `h = ord_q(r)`, `f = ord_p(r)`;
+   условие `f/h` нечётно — пока условно (см. `FORCING-REPORT.md`).
+   В v1 теорема 1 не доказана.
 5. **Парная статья 2108.08572** (случай p = q): арифметический финал при
    r ≡ ±1 mod p (`final_contradiction_pm`), теорема о порядках
-   (`orderOf_h_dvd_orderOf_g`), знак `ϖ(ν)+ν` вместо `ϖ(ν)−ν`
-   (`companion_sign_obstruction`) и coset-контрпример к выбору ν при p = 17
-   (`coset_no_generator`).
+   (`orderOf_h_dvd_orderOf_g`, `orderOf_h_dvd_orderOf_g_iff`), знак
+   `ϖ(ν)+ν` вместо `ϖ(ν)−ν` (`companion_sign_obstruction`) и coset-контрпример
+   к выбору ν при p = 17 (`coset_no_generator`). Лемма G в первой формулировке
+   ложна: при θ = p·t имеем `D(θ) = (w′) ≠ 1`; открытой остаётся примитивная
+   `G_prim`: `D(θ) = 1` для θ ∈ J_k с ненулевым образом в I/(p, Norm)I.
+
+## Текущее состояние (31.12.2026)
+
+- Обе статьи на arXiv не обновлены: 2509.18275 — v1, 2108.08572 — v4 (оба 22.09.2025);
+  автор в переписке подтвердил ошибки и сообщил о готовящейся более слабой версии.
+- 2108.08572: `gcd0` в общей формулировке ложна (D(pt) = (w′) ≠ 1); упрощение
+  Lemma 6 через p-ю степень не проходит; открыта примитивная `G_prim`.
+- 2509.18275: `gcd1` не доказана; доказано необходимое условие `h ∣ f`,
+  условие `f/h` нечётно — условно; локальная модель (73,7,2) показывает
+  недостаточность одних локальных сравнений.
+  Подробности — в [FORCING-REPORT.md](FORCING-REPORT.md).
 
 Глубокая часть статьи (идеал Штикельбергера, якобиевы суммы, поля классов)
 не формализована.
