@@ -35,3 +35,12 @@ import MihailescuLean
 #print axioms Mihailescu.local_model_73_7_2_orders
 #print axioms Mihailescu.weak_gcd1_even_quotient
 #print axioms Mihailescu.gprim_counterexample_p5
+#print axioms Mihailescu.p7_J1_witness
+#print axioms MihailescuWave6.not_coprime_pred_of_prime
+#print axioms MihailescuWave6.eq_one_of_coprime_pred
+#print axioms MihailescuWave6.eq_one_or_eq_two_of_gcd_pred_eq_two
+#print axioms MihailescuWave6.numeric_5_3_2
+#print axioms MihailescuWave6.orderOf_two_zmod_eq_two_iff
+#print axioms MihailescuWave6.orderOf_two_zmod_281_eq
+#print axioms MihailescuWave6.example_281_3_2_orders
+#print axioms MihailescuWave6.odd_div_of_dvd_two

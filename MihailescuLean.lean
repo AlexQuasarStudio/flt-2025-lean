@@ -5,6 +5,7 @@
 import MihailescuLean.Basic
 import MihailescuLean.Remarks
 import MihailescuLean.Companion
+import MihailescuLean.Wave6
 import MihailescuLean.FLT.Definitions
 import MihailescuLean.FLT.Reduction
 import MihailescuLean.FLT.EulerNat

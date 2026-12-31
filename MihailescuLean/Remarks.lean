@@ -214,4 +214,17 @@ theorem gprim_counterexample_p5 :
     (39 * 1 + 38 * 2 + 46 * 3 + 45 * 4) % 5 = 3 := by
   decide
 
+/-- Simpler witness at `p = 7, k = 1`: the vector `t = (0,0,2,0,2,2)` is
+positive, has weight `6 = (p-1)·k` (so relative weight `2`), satisfies
+`φ(t) = 0` and `χ₃(t) = 1 ≠ 0 (mod 7)`, hence is primitive and lies in `J_1`.
+The nonzero coefficients sit on the orbit `{3,6,5}` of multiplication by `2`,
+so `σ₂ t = t` and `t = (2 − σ₂)t`.  Therefore `β(t) = β(t)²/σ₂(β(t)) ≡ 1`
+modulo every `ℜ | 2` (Frobenius `x ↦ x²`), so `2 ∣ D(t)`.  This refutes
+`G_prim` already at `k = 1 ≤ (p−1)/2`. -/
+theorem p7_J1_witness :
+    (0 * 1 + 0 * 4 + 2 * 5 + 0 * 2 + 2 * 3 + 2 * 6) % 7 = 0 ∧
+    (0 * 1 + 0 * 1 + 2 * 6 + 0 * 1 + 2 * 6 + 2 * 6) % 7 = 1 ∧
+    (2 * 3) % 7 = 6 ∧ (2 * 6) % 7 = 5 ∧ (2 * 5) % 7 = 3 := by
+  decide
+
 end Mihailescu
